@@ -1,0 +1,201 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+    /* Sage Green #88B04B */
+    --sage: 0.67 0.13 118;
+    /* Warm Coral #FF6F61 */
+    --coral: 0.68 0.2 27;
+    /* Soft White #FEFCF5 */
+    --bg: 0.99 0.01 96;
+    /* Charcoal #2F2E2E */
+    --charcoal: 0.22 0 0;
+
+    --background: 0.99 0.01 96;
+    --foreground: 0.22 0 0;
+    --card: 1 0 0;
+    --card-foreground: 0.22 0 0;
+    --popover: 1 0 0;
+    --popover-foreground: 0.22 0 0;
+    --primary: 0.67 0.13 118;
+    --primary-foreground: 1 0 0;
+    --secondary: 0.95 0.02 96;
+    --secondary-foreground: 0.22 0 0;
+    --muted: 0.95 0.02 96;
+    --muted-foreground: 0.5 0.02 96;
+    --accent: 0.68 0.2 27;
+    --accent-foreground: 1 0 0;
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+    --border: 0.9 0.01 96;
+    --input: 0.9 0.01 96;
+    --ring: 0.67 0.13 118;
+    --chart-1: 0.67 0.13 118;
+    --chart-2: 0.68 0.2 27;
+    --chart-3: 0.6 0.118 184.704;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.08;
+    --sidebar: 0.985 0 0;
+    --sidebar-foreground: 0.145 0 0;
+    --sidebar-primary: 0.205 0 0;
+    --sidebar-primary-foreground: 0.985 0 0;
+    --sidebar-accent: 0.97 0 0;
+    --sidebar-accent-foreground: 0.205 0 0;
+    --sidebar-border: 0.922 0 0;
+    --sidebar-ring: 0.708 0 0;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Open Sans", sans-serif;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "Poppins", sans-serif;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer utilities {
+  .font-poppins {
+    font-family: "Poppins", sans-serif;
+  }
+  .font-opensans {
+    font-family: "Open Sans", sans-serif;
+  }
+}
+
+@keyframes pulse-heart {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+}
+
+@keyframes float-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  33% {
+    transform: translate(10px, -15px) rotate(5deg);
+  }
+  66% {
+    transform: translate(-8px, 8px) rotate(-3deg);
+  }
+}
+
+.animate-pulse-heart {
+  animation: pulse-heart 1.5s ease-in-out infinite;
+}
+
+.animate-drift-1 {
+  animation: drift 8s ease-in-out infinite;
+}
+
+.animate-drift-2 {
+  animation: drift 10s ease-in-out infinite reverse;
+}
+
+.animate-drift-3 {
+  animation: drift 12s ease-in-out infinite 2s;
+}
+
+.section-fade {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.section-fade.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.service-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+  border-left: 3px solid oklch(var(--coral));
+}
+
+.service-card:hover .service-icon {
+  color: oklch(var(--coral));
+}
+
+.doctor-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+  border: 1.5px solid oklch(var(--coral));
+}
+
+.btn-coral {
+  background: oklch(var(--coral));
+  color: white;
+  border-radius: 9999px;
+  padding: 0.6rem 1.5rem;
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  display: inline-block;
+  cursor: pointer;
+  border: none;
+}
+
+.btn-coral:hover {
+  transform: scale(1.02);
+  background: oklch(var(--sage));
+  box-shadow: 0 4px 16px rgba(136, 176, 75, 0.3);
+}
+
+.btn-outline-white {
+  background: transparent;
+  color: white;
+  border: 2px solid white;
+  border-radius: 9999px;
+  padding: 0.6rem 1.5rem;
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: transform 0.2s ease, background 0.2s ease;
+  display: inline-block;
+  cursor: pointer;
+}
+
+.btn-outline-white:hover {
+  transform: scale(1.02);
+  background: rgba(255, 255, 255, 0.15);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: 2px solid oklch(var(--sage));
+  outline-offset: 2px;
+}
